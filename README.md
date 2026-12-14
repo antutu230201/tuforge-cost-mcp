@@ -13,10 +13,10 @@
 
 | 工具 | 作用 |
 |---|---|
-| `get_discount_status` | 当前各家夜间折扣是否生效 |
-| `estimate_cost` | 估算任务在各家模型上的费用并推荐最划算的 |
+| `get_discount_status` | 当前各家夜间折扣是否生效，还剩/还差多久 |
+| `estimate_cost` | 估算任务在各家模型上的费用并推荐最划算的；没到夜间时一并算等夜间能省多少 |
 | `record_usage` | 记录一次任务实际用量 |
-| `get_usage_summary` | 最近 N 天用量汇总 |
+| `get_usage_summary` | 最近 N 天用量汇总：费用、tokens、日均与 30 天预估 |
 | `get_saving_advice` | 省钱建议（折扣时段、模型 ID 提醒等） |
 
 ## 安装
@@ -57,7 +57,13 @@ npm run build
 
 ## 价格数据
 
-`src/pricing.ts`，2026-12-12 实测。价格会变，欢迎 PR 更新。
+`src/pricing.ts`，2026-12-12 实测，2026-12-14 补讯飞星辰 Spark-X2.6（免费额度至 2027-01-12）与 TokenRhythm xing4.1-preview（活动价 0）两条免费渠道。价格会变，欢迎 PR 更新。
+
+## 测试
+
+```bash
+npm test
+```
 
 ## License
 
